@@ -1,0 +1,17 @@
+.normalpage {
+    background-color: #4C6340;
+}
+
+.introbox {
+    background-color: #ffffff;
+}
+
+.adminpage {
+    background-color: #2C2C52;
+}
+
+#header{
+    position:sticky;
+    top:0;
+    z-index: 1020;
+}
