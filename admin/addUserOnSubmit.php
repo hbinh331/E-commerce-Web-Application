@@ -41,7 +41,7 @@
         $sql_reg_user = $conn->prepare("INSERT INTO USERS(name, role, orderCount, address, username, password) VALUES (?, ?, ?, ?, ?, ?)");
         $sql_reg_user->bind_param("ssdsss", $name, $role, $orderCount, $address, $username, $hashed_pwd);
         $sql_reg_user->execute();
-        header('Location: addUser.php');
+        header('Location: user-management.php');
         die();
     }
 ?>
