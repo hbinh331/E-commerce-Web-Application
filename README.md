@@ -28,6 +28,6 @@ VD:
 ### Phương pháp:
 Sử dụng hàm password_hash(dữ liệu cần hash, thuật toán hash) để lưu và password_verify(dữ liệu cần check, dữ liệu đối chiếu) để check  
 ### Giải thích:
-Dữ liệu cần hash: $input_pwd  
-Gọi hàm password_hash($input_pwd, PASSWORD_DEFAULT). PASSWORD_DEFAULT là thuật toán hash (mặc định là bcrypt).  
-Khi verify, sử dụng hàm password_verify($input_pwd, $hashed_pwd), trả về True nếu 2 chuỗi match.
+Dữ liệu cần hash: `$input_pwd`  
+Gọi hàm `password_hash($input_pwd, PASSWORD_DEFAULT)`. `PASSWORD_DEFAULT` là thuật toán hash (mặc định là bcrypt).  
+Khi verify, sử dụng hàm `password_verify($input_pwd, $hashed_pwd)`, trả về True nếu 2 chuỗi match.
