@@ -44,11 +44,11 @@ $name = $_SESSION['nameqx'];
                         <?php 
                             for($i = 0; $i < $cnt; $i++){
                                 $fetched = $res->fetch_assoc();
-                                $pid = $fetched['productID'];
-                                $name = $fetched['name'];
-                                $price = $fetched['price'];
-                                $des = $fetched['description'];
-                                $stk = $fetched['stock'];
+                                $pid = htmlspecialchars($fetched['productID']);
+                                $name = htmlspecialchars($fetched['name']);
+                                $price = htmlspecialchars($fetched['price']);
+                                $des = htmlspecialchars($fetched['description']);
+                                $stk = htmlspecialchars($fetched['stock']);
                                 echo "<tr>";
                                     echo "<th scope='row'>$pid</th>";
                                     echo "<td>$name</td>";
@@ -59,14 +59,14 @@ $name = $_SESSION['nameqx'];
                                         // echo "<div class='btn-group' role='group' aria-label='Basic outlined example'>";
                                             echo "<a type='button' class='btn btn-outline-primary m-1' href='updateProduct.php?pid=$pid'>Update</a>";
                                             // echo "<a type='button' class='btn btn-outline-danger' href='deleteUser.php?uid=$userID'>Delete</a>";
-                                            echo "<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#staticBackdrop'>
+                                            echo "<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#staticBackdrop-$pid'>
                                                     Delete
                                                 </button>
-                                                <div class='modal fade' id='staticBackdrop' data-bs-backdrop='static' data-bs-keyboard='false' tabindex='-1' aria-labelledby='staticBackdropLabel' aria-hidden='true'>
+                                                <div class='modal fade' id='staticBackdrop-$pid' data-bs-backdrop='static' data-bs-keyboard='false' tabindex='-1' aria-labelledby='staticBackdropLabel' aria-hidden='true'>
                                                     <div class='modal-dialog'>
                                                         <div class='modal-content'>
                                                         <div class='modal-header'>
-                                                            <h1 class='modal-title fs-5' id='staticBackdropLabel'>Delete this product?</h1>
+                                                            <h1 class='modal-title fs-5' id='staticBackdropLabel-$pid'>Delete this product?</h1>
                                                             <button type='button' class='btn-close' data-bs-dismiss='modal' aria-label='Close'></button>
                                                         </div>
                                                         <div class='modal-body'>

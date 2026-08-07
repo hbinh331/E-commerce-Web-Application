@@ -2,7 +2,7 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 session_start();
-if($_SESSION['role'] != 'admin'){
+if(($_SESSION['role'] ?? '') !== 'admin'){
     header('Location: index.php');
     die();
 }
@@ -46,11 +46,11 @@ $name = $_SESSION['nameqx'];
                         <?php 
                             for($i = 0; $i < $cnt; $i++){
                                 $fetched = $res->fetch_assoc();
-                                $userID = $fetched['userID'];
-                                $name = $fetched['name'];
-                                $role = $fetched['role'];
-                                $orderCount = $fetched['orderCount'];
-                                $addr = $fetched['address'];
+                                $userID = htmlspecialchars($fetched['userID']);
+                                $name = htmlspecialchars($fetched['name']);
+                                $role = htmlspecialchars($fetched['role']);
+                                $orderCount = htmlspecialchars($fetched['orderCount']);
+                                $addr = htmlspecialchars($fetched['address']);
                                 echo "<tr>";
                                     echo "<th scope='row'>$userID</th>";
                                     echo "<td>$name</td>";
@@ -58,30 +58,27 @@ $name = $_SESSION['nameqx'];
                                     echo "<td>$orderCount</td>";
                                     echo "<td>$addr</td>";
                                     echo "<td>";
-                                        // echo "<div class='btn-group' role='group' aria-label='Basic outlined example'>";
-                                            echo "<a type='button' class='btn btn-outline-primary m-1' href='updateUser.php?uid=$userID'>Update</a>";
-                                            // echo "<a type='button' class='btn btn-outline-danger' href='deleteUser.php?uid=$userID'>Delete</a>";
-                                            echo "<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#staticBackdrop'>
-                                                    Delete
-                                                </button>
-                                                <div class='modal fade' id='staticBackdrop' data-bs-backdrop='static' data-bs-keyboard='false' tabindex='-1' aria-labelledby='staticBackdropLabel' aria-hidden='true'>
-                                                    <div class='modal-dialog'>
-                                                        <div class='modal-content'>
-                                                        <div class='modal-header'>
-                                                            <h1 class='modal-title fs-5' id='staticBackdropLabel'>Delete this user?</h1>
-                                                            <button type='button' class='btn-close' data-bs-dismiss='modal' aria-label='Close'></button>
-                                                        </div>
-                                                        <div class='modal-body'>
-                                                            Are du sure
-                                                        </div>
-                                                        <div class='modal-footer'>
-                                                            <button type='button' class='btn btn-secondary' data-bs-dismiss='modal'>Close</button>
-                                                            <a type='button' class='btn btn-danger' href='delete.php?uid=$userID&target=user'>Confirm</a>
-                                                        </div>
-                                                        </div>
+                                        echo "<a type='button' class='btn btn-outline-primary m-1' href='updateUser.php?uid=$userID'>Update</a>";
+                                        echo "<button type='button' class='btn btn-outline-danger' data-bs-toggle='modal' data-bs-target='#staticBackdrop-$userID'>
+                                                Delete
+                                            </button>
+                                            <div class='modal fade' id='staticBackdrop-$userID' data-bs-backdrop='static' data-bs-keyboard='false' tabindex='-1' aria-labelledby='staticBackdropLabel' aria-hidden='true'>
+                                                <div class='modal-dialog'>
+                                                    <div class='modal-content'>
+                                                    <div class='modal-header'>
+                                                        <h1 class='modal-title fs-5' id='staticBackdropLabel-$userID'>Delete this user?</h1>
+                                                        <button type='button' class='btn-close' data-bs-dismiss='modal' aria-label='Close'></button>
                                                     </div>
-                                                </div>";
-                                        // echo "</div>";
+                                                    <div class='modal-body'>
+                                                        Are du sure
+                                                    </div>
+                                                    <div class='modal-footer'>
+                                                        <button type='button' class='btn btn-secondary' data-bs-dismiss='modal'>Close</button>
+                                                        <a type='button' class='btn btn-danger' href='delete.php?uid=$userID&target=user'>Confirm</a>
+                                                    </div>
+                                                    </div>
+                                                </div>
+                                            </div>";
                                     echo "</td>";
                                 echo "</tr>";
                             }

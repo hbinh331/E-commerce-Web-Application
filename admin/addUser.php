@@ -26,11 +26,15 @@ $name = $_SESSION['nameqx'];
         <div id="header">
             <?php
             require 'headerAdmin.php';
+            if(isset($_SESSION['errMsg'])){
+                echo '<script>window.alert("'. $_SESSION['errMsg'] . '");</script>';
+                unset($_SESSION['errMsg']);
+            }
             ?>
         </div>
         <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
             <div class="border border-2 p-3 shadow-lg rounded-2 text-center" style="width: 350px" >
-            <form method="post" action="../registerOnSubmit.php">
+            <form method="post" action="addUserOnSubmit.php">
                 <br>
                 <h3 class="text-center">Add a new user</h3>
                 <br>

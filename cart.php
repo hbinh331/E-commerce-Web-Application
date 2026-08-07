@@ -44,10 +44,10 @@ require 'getCartInfo.php';
                         <tbody>
                             <?php 
                             for($i = 0; $i < countCart(); $i++){
-                                $pid = $product[$i][0];
-                                $pname = $product[$i][1];
-                                $quant = $product[$i][2];
-                                $price = $product[$i][3];
+                                $pid = htmlspecialchars($product[$i][0]);
+                                $pname = htmlspecialchars($product[$i][1]);
+                                $quant = htmlspecialchars($product[$i][2]);
+                                $price = htmlspecialchars($product[$i][3]);
                                 $n = $i+1;
                                 echo "<tr>";
                                     echo "<th scope='row'>$n</th>";

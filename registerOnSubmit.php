@@ -1,4 +1,6 @@
 <?php 
+    ini_set('display_errors', 1);
+    error_reporting(E_ALL);
     require 'database/connectdb.php';
     session_start();
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -6,22 +8,41 @@
         die();
     }
     
-    $name = $_POST['name'];
-    $username = $_POST['username'];
-    $password = $_POST['password'];
-    $address = $_POST['address'];
+    $name = trim($_POST['name'] ?? '');
+    $username = trim($_POST['username'] ?? '');
+    $input_pwd = $_POST['password'] ?? '';
+    $address = trim($_POST['address'] ?? '');
 
-    $sql_check_duplicate = "SELECT username FROM USERS WHERE username='$username'";
-    $res = $conn->query($sql_check_duplicate);
+    if($username === '' || $input_pwd === ''){
+        $_SESSION['errMsg'] = 'Username or password cannot be empty';
+        header('Location: register.php');
+        die();
+    }
+
+    if(strpos($username,' ')){
+        $_SESSION['errMsg'] = 'Username cannot contain space';
+        header('Location: register.php');
+        die();
+    }
+
+    $sql_check_duplicate = $conn->prepare("SELECT userID FROM USERS WHERE username=?");
+    $sql_check_duplicate->bind_param("s", $username);
+    $sql_check_duplicate->execute();
+    $res = $sql_check_duplicate->get_result();
 
     if ($res->num_rows > 0) {
         $_SESSION['errMsg'] = 'Username already existed';
         header('Location: register.php');
         die();
     } else {
-        $sql_reg_user = "INSERT INTO USERS(name, role, orderCount, address, username, password) VALUES ('$name', 'visitor', 0, '$address', '$username', '$password')";
-        $conn->query($sql_reg_user);
+        $hashed_pwd = password_hash($input_pwd, PASSWORD_DEFAULT);
+        $role = 'visitor';
+        $orderCount = 0;
+        $sql_reg_user = $conn->prepare("INSERT INTO USERS(name, role, orderCount, address, username, password) VALUES (?, ?, ?, ?, ?, ?)");
+        $sql_reg_user->bind_param("ssdsss", $name, $role, $orderCount, $address, $username, $hashed_pwd);
+        $sql_reg_user->execute();
         header('Location: login.php');
         die();
     }
 ?>
+

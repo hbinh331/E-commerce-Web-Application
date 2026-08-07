@@ -24,7 +24,7 @@ $name = $_SESSION['nameqx'];
     <body class="adminpage">
         <div id="header">
             <?php
-            require 'admin/headerAdmin.php';
+            require 'admin/headerAdmin2.php';
             ?>
         </div>
         <div class="p-5 mb-5 introbox">

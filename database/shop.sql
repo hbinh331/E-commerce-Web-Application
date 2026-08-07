@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS USERS(
     orderCount DECIMAL(10,0) NOT NULL, 
     address VARCHAR(200) NOT NULL,
     username VARCHAR(20) UNIQUE NOT NULL,
-    password VARCHAR(100) NOT NULL
+    password VARCHAR(100) NOT NULL,
+    avatar VARCHAR(300) DEFAULT '/uploads/default.png'
 );
 
 CREATE TABLE IF NOT EXISTS PRODUCTS(

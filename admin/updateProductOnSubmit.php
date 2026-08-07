@@ -13,6 +13,11 @@ if(!empty(trim($_POST['name']))){
 } 
 if(!empty(trim($_POST['price']))){
     $price = $_POST['price'];
+    if ($price < 0){
+        $_SESSION['msg'] = 'Price cannot be negative';
+        header("Location: updateProduct.php?pid=$pid");
+        die();
+    }
     $conn->query("UPDATE PRODUCTS SET price = $price WHERE productID = $pid");
 }
 if(!empty(trim($_POST['description']))){
@@ -20,7 +25,12 @@ if(!empty(trim($_POST['description']))){
     $conn->query("UPDATE PRODUCTS SET description = '$description' WHERE productID = $pid");
 }
 if(!empty(trim($_POST['stock']))){
-    $stock = $_POST['stock'];
+    $stock = (int)$_POST['stock'];
+    if ($stock < 0){
+        $_SESSION['msg'] = 'Stock cannot be negative';
+        header("Location: updateProduct.php?pid=$pid");
+        die();
+    }
     $conn->query("UPDATE PRODUCTS SET stock = $stock WHERE productID = $pid");
 }
 
