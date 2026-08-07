@@ -1,11 +1,11 @@
 ## Sửa XSS:
 ### Phương pháp:
-Sử dụng hàm htmlspecialchars()
+Sử dụng hàm `htmlspecialchars()`
 ### Giải thích:
-Hàm htmlspecialchars() chuyển một số kí tự đặc biệt về kí tự html.  
+Hàm `htmlspecialchars()` chuyển một số kí tự đặc biệt về kí tự html.  
 <b>Ví dụ:</b>  
 Giả sử người dùng nhập input username là `<script>alert(abc)</script>`  
-Dữ liệu được lấy qua biến $_POST, bọc bởi hàm htmlspecialchars(), khi đó:  
+Dữ liệu được lấy qua biến `$_POST`, bọc bởi hàm `htmlspecialchars()`, khi đó:  
 HTML output là: `$lt;script$gt;alert(abc)$lt;/script$gt;`  
 Browser output là: `<script>alert(abc)</script>`.
 => Browser sẽ dịch các kí tự html $lt, $gt ra thay vì hiểu nó là "<" hay ">", do đó không thực thi đoạn code javascript  
