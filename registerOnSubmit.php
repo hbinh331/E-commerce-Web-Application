@@ -19,7 +19,7 @@
         die();
     }
 
-    if(strpos($username,' ')){
+    if(strpos($username,' ') !== false){
         $_SESSION['errMsg'] = 'Username cannot contain space';
         header('Location: register.php');
         die();

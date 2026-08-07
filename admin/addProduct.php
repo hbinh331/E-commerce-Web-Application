@@ -18,7 +18,7 @@ $name = $_SESSION['nameqx'];
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Add new user</title>
+        <title>Add new product</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
         <link href="../style/style.css" rel="stylesheet">
     </head>
@@ -26,6 +26,10 @@ $name = $_SESSION['nameqx'];
         <div id="header">
             <?php
             require 'headerAdmin.php';
+            if(isset($_SESSION['msg'])){
+                echo '<script>window.alert("'. $_SESSION["msg"] .'");</script>';
+                unset($_SESSION["msg"]);
+            }
             ?>
         </div>
         <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">

@@ -1,6 +1,6 @@
 + chuc nang upload anh trong profile. 
 + tìm cách lưu password hash đi (md5, sha1)
-+ sửa sqli trong add to cart 
++ sửa sqli trong add to cart, login
 
 ```
 GET /addToCart.php?pid=2'+AND+SLEEP(5)--+- HTTP/1.1
@@ -15,5 +15,10 @@ Cookie: PHPSESSID=ibq5k281tdlstabhhav13bi7ft
 Connection: keep-alive
 
 ```
+
+$username = ' or 1=1 -- -
+
+SELECT role, userID, name, orderCount FROM USERS WHERE username='$username' AND password='$password'
+
 
 + sửa xss trong User management (Admin)
