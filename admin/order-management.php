@@ -45,11 +45,11 @@ $name = $_SESSION['nameqx'];
                         <?php 
                         for($i = 0; $i < $cnt; $i++){
                             $fetched = $res->fetch_assoc();
-                            $orderID = $fetched['orderID'];
-                            $userID = $fetched['userID'];
-                            $value = $fetched['value'];
-                            $status = $fetched['status'];
-                            $addr = $fetched['address'];
+                            $orderID = htmlspecialchars($fetched['orderID']);
+                            $userID = htmlspecialchars($fetched['userID']);
+                            $value = htmlspecialchars($fetched['value']);
+                            $status = htmlspecialchars($fetched['status']);
+                            $addr = htmlspecialchars($fetched['address']);
                             echo "<tr>";
                                 echo "<th scope='row'>$orderID</th>";
                                 echo "<td>$userID</td>";
