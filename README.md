@@ -8,7 +8,7 @@ Giả sử người dùng nhập input username là `<script>alert(abc)</script>
 Dữ liệu được lấy qua biến `$_POST`, bọc bởi hàm `htmlspecialchars()`, khi đó:  
 HTML output là: `$lt;script$gt;alert(abc)$lt;/script$gt;`  
 Browser output là: `<script>alert(abc)</script>`.
-=> Browser sẽ dịch các kí tự html $lt, $gt ra thay vì hiểu nó là "<" hay ">", do đó không thực thi đoạn code javascript  
+=> Browser sẽ nhìn thấy các kí tự html `$lt`, `$gt` thay vì kí tự `<`, `>` và sẽ dịch ra text thuần thay vì đọc thành một đoạn code javascript.
 
 ## Sửa SQL Injection:
 ### Phương pháp:  
