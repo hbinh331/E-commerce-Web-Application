@@ -1,3 +1,7 @@
+## Tài khoản admin:
+- username: adm
+- password: adm
+
 ## Sửa XSS:
 ### Phương pháp:
 Sử dụng hàm `htmlspecialchars()`
