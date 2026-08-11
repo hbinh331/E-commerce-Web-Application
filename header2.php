@@ -13,14 +13,15 @@
             </form>
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    
-                        <a type="button" class="btn btn-secondary position-relative" href='cart.php'>
-                            Cart
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
-                                <?php echo countCart();?>
-                            </span>
-                        </a>
-                    
+                    <a class="nav-link" aria-current="page">Welcome, <?php echo htmlspecialchars($_SESSION['nameqx']); ?>!</a>
+                </li>
+                <li class="nav-item">
+                    <a type="button" class="btn btn-secondary position-relative" href='cart.php'>
+                        Cart
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            <?php echo countCart();?>
+                        </span>
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" aria-current="page" href="profile.php">Profile</a>
