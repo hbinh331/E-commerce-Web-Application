@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if($_SERVER["REQUEST_METHOD"] !== "POST"){
+    header("Location: index.php");
+    die();
+}
+
 $uid = $_SESSION['userID'];
 $ordCnt = $_SESSION['ordCnt'];
 require 'database/connectdb.php';

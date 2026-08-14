@@ -75,7 +75,9 @@ require 'getCartInfo.php';
                 </div>
                 <div class="col"></div>
                 <div>
-                    <a type="button" class="btn btn-warning" href="orderOnSubmit.php">Submit order</a>
+                    <form action="orderOnSubmit.php" method="POST">
+                        <button type="submit" class="btn btn-warning">Submit order</button>
+                    </form>
                 </div>
             </div> 
         </div> 
